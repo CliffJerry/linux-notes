@@ -1,0 +1,43 @@
+% agy, antigravity, ai, 会话
+
+# 启动全新 agy 会话
+agy
+
+# 续接最近一次对话（-c 即 --continue）
+agy -c
+
+# 恢复指定会话（-r 即 --resume / --conversation）
+agy -r <会话ID>
+
+# 带首个问题启动，之后继续交互（-i 交互模式）
+agy -i "<问题>"
+
+# 单次问答，输出结果后退出（-p 打印模式）
+agy -p "<问题>"
+
+# 指定模型 / 推理深度 / 执行模式启动
+agy --model <模型名> --effort <推理深度> --mode <执行模式>
+
+# 列出可用模型
+agy models
+
+# 列出全部历史会话及磁盘占用
+agy conversations list
+
+# 清理旧会话
+agy conversations clean
+
+# 压缩空闲会话（保留原始备份）
+agy conversations compact
+
+# 打开所有会话的全局总览
+agy agentview
+
+# 查看配额用量
+agy usage
+
+# 更新 agy
+agy update
+
+$ 推理深度: echo -e "low\nmedium\nhigh\nxhigh\nmax\nnone"
+$ 执行模式: echo -e "auto\naccept-edits\nplan"

@@ -33,5 +33,17 @@ sudo paccache -rk2
 # 使用 AUR 助手（paru/yay）安装 AUR 软件包
 paru -S <AUR包名>
 
+# 检查某个依赖是否仍在官方同步库（报 not found 说明官方已移除/跌落到 AUR）
+pacman -Si <软件包名>
+
+# 搜索官方库中是否存在某依赖的新版本替代包（如 webkit2gtk -> webkit2gtk-4.1）
+pacman -Ss '^<包名前缀>'
+
+# 查看 AUR 包仓库归属及编译期依赖（排查为何突然拉出大量构建包）
+paru -Si <软件包名> | grep -E '^(Repository|Depends On|Make Deps)'
+
+# 列出本机所有不在官方库中的包（AUR 包或已被官方下架的旧包）
+pacman -Qqm
+
 $ 已安装包名: pacman -Qq
 $ 文件路径: which fastfetch niri nvim fcitx5 kitty 2>/dev/null

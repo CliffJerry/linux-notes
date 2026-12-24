@@ -1,2 +1,4 @@
-# 个人待办清单（不上传到 GitHub）
+# 个人待办与本地私有计划（不上传到 GitHub）
 to_do_list.md
+*.local.md
+weeks/
