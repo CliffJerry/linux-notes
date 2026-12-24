@@ -1,0 +1,59 @@
+% linux, 文件管理, 压缩解压, 搜索
+
+# 打包并 gzip 压缩目录（-c 创建 -z gzip压缩 -v 显示过程 -f 指定文件名）
+tar -czvf <归档名.tar.gz> <目标目录或文件>
+
+# 解压 .tar.gz 压缩包到指定目录（-x 解压 -C 指定输出目录）
+tar -xzvf <压缩包.tar.gz> -C <输出目录>
+
+# 解压 .tar.xz / .tar.zst 压缩包（现代 tar 自动识别压缩算法）
+tar -xvf <压缩包> -C <输出目录>
+
+# 按文件名模糊查找文件（-iname 忽略大小写，-type f 只找文件 / d 只找目录）
+find <搜索路径> -iname "*<关键词>*" -type <类型>
+
+# 查找最近 N 天内修改过的文件（-mtime -7 表示 7 天内，+30 表示 30 天前）
+find <搜索路径> -type f -mtime -<天数>
+
+# 查找大于指定体积的大文件并按大小排序（+100M 表示大于 100MB）
+find <搜索路径> -type f -size +<最小体积> -exec ls -lh {} + | sort -k5 -hr
+
+# 递归搜索文件内容（-r 递归 -n 显示行号 -i 忽略大小写 --color 高亮）
+grep -rni --color=auto "<搜索文本>" <搜索路径>
+
+# 统计当前目录下各子目录占用空间并降序排列（-h 人类可读 --max-depth=1 仅一级）
+du -h --max-depth=1 <目录> | sort -hr
+
+# 查看所有挂载分区的磁盘剩余空间（-h 人类可读 -T 显示文件系统类型）
+df -hT
+
+# 创建软链接（-s 符号链接 -f 覆盖已存在链接 -n 避免链接套娃）
+ln -sfn <真实源路径> <链接目标路径>
+
+# 修改文件权限（755=rwxr-xr-x 可执行，644=rw-r--r-- 普通文件，-R 递归目录）
+chmod <权限码> <目标文件>
+
+# 递归修改目录及子文件的所属用户与用户组
+sudo chown -R <用户>:<用户组> <目录>
+
+# 实时追踪日志文件新增内容（-f 持续跟踪 -n 50 先显示最后 50 行）
+tail -n <行数> -f <日志文件>
+
+# 批量替换文件中的文本（-i 直接原地修改，g 全局替换）
+sed -i 's/<原文本>/<新文本>/g' <目标文件>
+
+$ 归档名.tar.gz: echo "backup.tar.gz"
+$ 目标目录或文件: ls -A
+$ 压缩包.tar.gz: ls *.tar.gz *.tgz 2>/dev/null
+$ 压缩包: ls *.tar.* *.tgz 2>/dev/null
+$ 输出目录: echo "."
+$ 搜索路径: echo "."
+$ 类型: printf "f\nd\nl\n"
+$ 天数: printf "1\n7\n30\n"
+$ 最小体积: printf "50M\n100M\n500M\n1G\n"
+$ 目录: echo "."
+$ 权限码: printf "755\n644\n600\n+x\n"
+$ 目标文件: ls -A
+$ 用户: whoami
+$ 用户组: id -gn
+$ 行数: printf "50\n100\n200\n"

@@ -1,0 +1,61 @@
+% linux, 系统管理, 进程, 端口, 网络, systemd
+
+# 查看所有监听中的 TCP/UDP 端口及对应进程（-t TCP -u UDP -l 监听 -p 进程 -n 数字端口）
+ss -tulnp
+
+# 查看指定端口被哪个进程占用（常用于解决 Address already in use）
+ss -tulnp | grep :<端口号>
+
+# 按关键字查找运行中的进程及完整启动参数（-a 显示命令行 -f 匹配完整命令）
+pgrep -af <进程关键词>
+
+# 优雅终止匹配名称的进程（默认发 SIGTERM；加 -9 为强制杀死 SIGKILL）
+pkill <信号参数> -f <进程关键词>
+
+# 查看内存占用最高的前 10 个进程（--sort=-%mem 按内存降序）
+ps aux --sort=-%mem | head -n 11
+
+# 查看 CPU 占用最高的前 10 个进程（--sort=-%cpu 按 CPU 降序）
+ps aux --sort=-%cpu | head -n 11
+
+# 查看系统内存与 Swap 使用概览（-h 人类可读单位）
+free -h
+
+# 查看用户级 systemd 服务状态（如 cheatsheet-sync.path）
+systemctl --user status <用户服务名> --no-pager
+
+# 重载并开机自启用户级 systemd 服务（--now 同时立即启动）
+systemctl --user daemon-reload && systemctl --user enable --now <用户服务名>
+
+# 查看系统级 systemd 服务状态（启动/停止/重启把 status 换成 start/stop/restart）
+sudo systemctl <动作> <系统服务名>
+
+# 实时查看指定服务的系统日志（-u 指定服务 -f 持续跟踪 -n 50 最近 50 行）
+journalctl -u <系统服务名> -n 50 -f
+
+# 查看本次开机以来的系统错误日志（-b 本次启动 -p err 仅错误及以上级别）
+journalctl -b -p err --no-pager
+
+# 查看本机所有网卡 IP 地址与状态（-br 简洁表格 -c 彩色输出）
+ip -br -c addr
+
+# 查看当前路由表与默认网关
+ip -c route
+
+# 测试 HTTP 连通性与响应头（-I 仅请求头 -L 跟随重定向 --max-time 超时秒数）
+curl -IL --max-time 10 <URL>
+
+# 通过本地代理测试出口 IP 地址（检查 Clash 代理是否生效）
+curl -x http://127.0.0.1:7890 -s https://ipinfo.io/json
+
+# 查询域名 DNS 解析记录（+short 仅输出精简结果）
+dig +short <域名> <记录类型>
+
+$ 端口号: printf "7890\n8000\n8080\n3000\n443\n"
+$ 信号参数: printf "\n-9\n-HUP\n"
+$ 用户服务名: systemctl --user list-unit-files --no-legend | awk '{print $1}'
+$ 系统服务名: systemctl list-unit-files --type=service --no-legend | awk '{print $1}'
+$ 动作: printf "status\nrestart\nstart\nstop\nenable --now\ndisable --now\n"
+$ URL: printf "https://example.com\nhttps://www.google.com\nhttps://api.github.com\n"
+$ 域名: printf "github.com\nopenai.com\ngoogle.com\n"
+$ 记录类型: printf "A\nAAAA\nCNAME\nTXT\n"

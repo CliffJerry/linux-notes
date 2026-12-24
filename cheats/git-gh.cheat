@@ -1,0 +1,47 @@
+% git, gh, github, 版本控制
+
+# 查看当前仓库状态（精简模式 -s 显示修改/新增/未追踪文件）
+git status -s
+
+# 查看工作区未暂存的详细代码改动（加 --staged 查看已暂存改动）
+git diff <范围>
+
+# 一键暂存全部改动、提交并推送到当前远程分支
+git add . && git commit -m "<提交说明>" && git push
+
+# 查看简洁图形化提交历史（-n 20 最近 20 条 --oneline 单行 --graph 分支图）
+git log --oneline --graph --decorate -n <条数>
+
+# 创建并切换到新分支（-b 新建分支）
+git switch -c <新分支名>
+
+# 切换到已有分支
+git switch <已有分支>
+
+# 撤销工作区单个文件的未提交修改（恢复到最近一次 commit）
+git restore <修改文件>
+
+# 撤销最近一次 commit 但保留代码改动在工作区（--soft 保留在暂存区）
+git reset --soft HEAD~1
+
+# 临时储藏当前未提交的改动（-u 包含新建未追踪文件，恢复用 git stash pop）
+git stash push -u -m "<储藏备注>"
+
+# 查看/恢复最近的储藏改动
+git stash <stash动作>
+
+# 使用 gh 创建 GitHub 仓库并一键绑定 origin 且推送当前目录
+gh repo create <仓库名> --<可见性> --source=. --remote=origin --push
+
+# 在浏览器中打开当前目录对应的 GitHub 仓库页面
+gh repo view --web
+
+# 检查 GitHub CLI (gh) 登录状态与账号信息
+gh auth status
+
+$ 范围: printf "\n--staged\nHEAD~1\n"
+$ 条数: printf "15\n30\n50\n"
+$ 已有分支: git branch --format='%(refname:short)' 2>/dev/null
+$ 修改文件: git status --porcelain 2>/dev/null | awk '{print $2}'
+$ stash动作: printf "list\npop\napply\ndrop\n"
+$ 可见性: printf "private\npublic\n"

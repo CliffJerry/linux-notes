@@ -1,0 +1,39 @@
+% ssh, 远程连接, 桌面维护, niri, fcitx5, waybar
+
+# SSH 连接远程服务器（-p 指定端口，默认 22）
+ssh -p <端口> <用户>@<主机地址>
+
+# 生成 Ed25519 SSH 密钥对（推荐算法，-C 添加备注邮箱）
+ssh-keygen -t ed25519 -C "<备注邮箱>"
+
+# 将本机公钥上传到远程服务器实现免密登录
+ssh-copy-id -p <端口> <用户>@<主机地址>
+
+# 使用 rsync 增量同步本地目录到远程（-a 归档 -v 详细 -z 压缩 -P 显示进度）
+rsync -avzP <本地目录> <用户>@<主机地址>:<远程目录>
+
+# 建立 SSH 本地端口转发（将远程端口映射到本机访问，-N 不执行命令 -f 后台）
+ssh -NfL <本地端口>:127.0.0.1:<远程端口> <用户>@<主机地址>
+
+# 校验 Niri 配置文件语法是否正确
+niri validate -c ~/.config/niri/config.kdl
+
+# 查看 Niri 当前显示器名称、支持分辨率与缩放信息
+niri msg outputs
+
+# 查看 Niri 当前打开的所有窗口及 app-id（写 window-rule 必备）
+niri msg windows
+
+# 热重载 Waybar 样式（不重启进程）
+pkill -SIGUSR2 waybar
+
+# 重新编译部署 Rime 输入法配置并重启 Fcitx5
+fcitx5-remote -e && rime_deployer --build ~/.local/share/fcitx5/rime /usr/share/rime-data ~/.local/share/fcitx5/rime/build && nohup fcitx5 -d >/dev/null 2>&1 &
+
+# 手动立即同步快捷键速查表 常用快捷键速查表.md
+python3 ~/.config/rofi/scripts/sync-cheatsheet.py
+
+$ 端口: printf "22\n2222\n"
+$ 用户: printf "root\njerry\n"
+$ 本地端口: printf "8080\n3000\n5432\n"
+$ 远程端口: printf "80\n8080\n5432\n"

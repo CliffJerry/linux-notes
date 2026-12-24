@@ -1,0 +1,30 @@
+% 翻译, ocr, 快捷键, niri, rofi
+
+# 命令行快速中英互译（直接输出译文到终端）
+~/.config/rofi/scripts/translate.py --test "<待翻译文本>"
+
+# 划词 / 剪贴板翻译弹窗（快捷键：Super + Alt + T）
+~/.config/rofi/scripts/translate.py selection
+
+# 框选截图 OCR + 自动翻译（快捷键：Super + Alt + C）
+~/.config/rofi/scripts/translate.py ocr-translate
+
+# 框选截图纯 OCR 识字并复制到剪贴板（快捷键：Super + Alt + O）
+~/.config/rofi/scripts/translate.py ocr
+
+# 弹出 Rofi 输入框手动输入翻译（快捷键：Super + Alt + I）
+~/.config/rofi/scripts/translate.py input
+
+# 编辑翻译引擎配置文件（切换 mymemory_free / edge_free / google_free / gemini_cli / openai / gemini_api / deepl）
+nvim ~/.config/rofi/translate.json
+
+# 使用个人 Google 账号登录本机 gemini CLI（免 API Key，供 translate.json 的 gemini_cli 引擎使用）
+gemini
+
+# 呼出 Rofi 全软件快捷键速查表（快捷键：Super + F2）
+~/.config/rofi/scripts/cheatsheet.sh
+
+# 打开 Niri 内置快捷键提示浮层（快捷键：Super + F1 或 Super + ?）
+niri msg action show-hotkey-overlay
+
+$ 待翻译文本: printf "Hello, Wayland!\nScrollable-tiling Wayland compositor\n在终端按快捷键直接弹出划词翻译窗口\n"
