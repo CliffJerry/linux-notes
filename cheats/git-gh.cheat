@@ -39,6 +39,9 @@ gh repo view --web
 # 检查 GitHub CLI (gh) 登录状态与账号信息
 gh auth status
 
+# 查看远程仓库名并重命名（修复如把 origin 误拼为 orgin 导致 push 失败）
+git remote -v && git remote rename <旧远程名> origin
+
 $ 范围: printf "\n--staged\nHEAD~1\n"
 $ 条数: printf "15\n30\n50\n"
 $ 已有分支: git branch --format='%(refname:short)' 2>/dev/null

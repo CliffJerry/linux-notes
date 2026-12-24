@@ -151,3 +151,4 @@ git push
 | `git commit` 提示 `Author identity unknown` | 未设置 Git 用户名/邮箱 | 执行 `git config --global user.name` 与 `user.email` |
 | `git push` 连接超时 | 终端未走代理或网络波动 | 确认 Clash Party 的 TUN 模式已开启，或临时设置 `set -gx https_proxy http://127.0.0.1:7890` |
 | 提示仓库名已存在 | GitHub 账号下已有同名仓库 | 换一个新仓库名，或直接用 `git remote add origin <已有仓库URL>` 关联 |
+| `git push origin` 报错找不到远程仓库 | 建库时 `--remote=` 拼写错误（如误写成 `orgin`） | 先用 `git remote -v` 检查名称，再用 `git remote rename <误拼名> origin` 修正 |
